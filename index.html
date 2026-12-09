@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2f6b4f" />
+    <title>MOTTAINAI - 食材管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="メインメニュー">
+        <a class="brand" href="#" aria-label="MOTTAINAI ホーム">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>MOTTAINAI</span>
+        </a>
+        <nav>
+          <button class="nav-item active" data-view="home" type="button">
+            <span aria-hidden="true">⌂</span><span>ホーム</span>
+          </button>
+          <button class="nav-item" data-view="inventory" type="button">
+            <span aria-hidden="true">▦</span><span>冷蔵庫</span>
+          </button>
+          <button class="nav-item" data-view="recipes" type="button">
+            <span aria-hidden="true">♨</span><span>レシピ</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menuButton" type="button" aria-label="メニューを開く">☰</button>
+          <div class="greeting">
+            <p id="todayLabel"></p>
+            <h1>おはようございます</h1>
+          </div>
+          <button class="notification-button" id="notificationButton" type="button" aria-label="通知">
+            <span aria-hidden="true">♢</span>
+            <span class="notification-dot"></span>
+          </button>
+        </header>
+
+        <section class="view active" id="homeView">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">今日のまとめ</p>
+              <h2>フードロスを、<br /><em>もっと減らそう。</em></h2>
+              <p class="hero-subcopy">使う期限が近い食材を確認して、おいしく使い切りましょう。</p>
+              <button class="primary-button" id="openCameraButton" type="button">
+                <span aria-hidden="true">＋</span> 食材を登録
+              </button>
+            </div>
+            <div class="progress-card">
+              <div class="progress-ring" id="progressRing">
+                <div class="progress-ring-inner">
+                  <strong id="achievementValue">75%</strong>
+                  <span>今月の達成率</span>
+                </div>
+              </div>
+              <div class="progress-note">
+                <span class="leaf" aria-hidden="true">❧</span>
+                <div><strong id="usedCount">12品目</strong><small>使い切りました</small></div>
+              </div>
+            </div>
+          </div>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">期限が近い食材</p>
+                <h2>もうすぐ期限</h2>
+              </div>
+              <button class="text-button" data-go="inventory" type="button">すべて見る →</button>
+            </div>
+            <div class="food-row" id="expiringRow"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">冷蔵庫の中身</p>
+                <h2>おすすめレシピ</h2>
+              </div>
+              <button class="text-button" data-go="recipes" type="button">すべて見る →</button>
+            </div>
+            <div class="recipe-row" id="recipeRow"></div>
+          </section>
+        </section>
+
+        <section class="view" id="inventoryView">
+          <div class="page-heading">
+            <div><p class="eyebrow">MY FRIDGE</p><h1>冷蔵庫の中身</h1></div>
+            <button class="primary-button" id="openCameraButton2" type="button"><span>＋</span> 食材を登録</button>
+          </div>
+          <div class="inventory-toolbar">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" placeholder="食材を検索" />
+            </label>
+            <div class="filter-pills" id="categoryFilters">
+              <button class="filter-pill active" data-category="all" type="button">すべて</button>
+              <button class="filter-pill" data-category="野菜" type="button">野菜</button>
+              <button class="filter-pill" data-category="肉・魚" type="button">肉・魚</button>
+              <button class="filter-pill" data-category="乳製品" type="button">乳製品</button>
+              <button class="filter-pill" data-category="果物" type="button">果物</button>
+              <button class="filter-pill" data-category="その他" type="button">その他</button>
+            </div>
+          </div>
+          <div class="inventory-grid" id="inventoryGrid"></div>
+        </section>
+
+        <section class="view" id="recipesView">
+          <div class="page-heading">
+            <div><p class="eyebrow">WHAT'S FOR DINNER?</p><h1>レシピ提案</h1></div>
+          </div>
+          <div class="recipe-banner">
+            <div>
+              <p class="eyebrow">冷蔵庫にある食材から</p>
+              <h2>使い切りレシピを見つけよう</h2>
+            </div>
+            <div class="match-count"><strong id="matchCount">0</strong><span>件のレシピ</span></div>
+          </div>
+          <div class="recipe-grid" id="recipeGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="cameraDialog">
+      <form method="dialog" class="dialog-card" id="cameraForm">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">ADD FOOD</p><h2>食材を登録</h2></div>
+          <button class="icon-button" value="cancel" aria-label="閉じる" type="submit">×</button>
+        </div>
+        <label class="upload-area" id="uploadArea" for="photoInput">
+          <input id="photoInput" type="file" accept="image/*" capture="environment" />
+          <span class="camera-icon" aria-hidden="true">▣</span>
+          <strong>写真を撮る / 選ぶ</strong>
+          <small>キッチンや冷蔵庫を撮影してください</small>
+        </label>
+        <div class="preview" id="photoPreview" hidden>
+          <img id="previewImage" alt="登録する食材のプレビュー" />
+          <button class="icon-button" id="removePhoto" type="button" aria-label="写真を削除">×</button>
+        </div>
+        <div class="form-grid">
+          <label>食材名<input id="foodName" type="text" placeholder="例：にんじん" required /></label>
+          <label>カテゴリー
+            <select id="foodCategory">
+              <option>野菜</option><option>肉・魚</option><option>乳製品</option><option>果物</option><option>その他</option>
+            </select>
+          </label>
+          <label>数量<input id="foodQuantity" type="text" placeholder="例：2本" /></label>
+          <label>期限<input id="expiryDate" type="date" required /></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="secondary-button" value="cancel" type="submit">キャンセル</button>
+          <button class="primary-button" id="saveFoodButton" type="button">登録する</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="recipeDialog">
+      <article class="recipe-detail" id="recipeDetail"></article>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
